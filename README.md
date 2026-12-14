@@ -23,3 +23,10 @@ Single static page: HTML, CSS, vanilla JS, Chart.js (bundled). State is kept in 
 
 ## Status
 MVP prototype with mock data only. No real patient data is collected or stored.
+
+## Related Prototype
+- **Product Concept & Multi-Persona Care Circle Prototype:** [everwell](https://github.com/Fu93/everwell) ([Site](https://fu93.github.io/everwell/) · [Interactive App](https://fu93.github.io/everwell/app.html))
+
+## Sociotechnical & Governance Considerations
+- **Human Decision Authority:** Statistical drift signals (28-day baseline, z-scores, EWMA, change-point detection) and LLM-phrased summaries only surface *why* a client was flagged; care coordinators retain full scheduling and triage discretion.
+- **Data Governance:** Designed as a non-diagnostic prioritisation layer with simulated data only; real-world B2B home-care adoption requires GDPR health-data safeguards, transparent alert thresholds, and guardrails against automation bias.
