@@ -27,6 +27,6 @@ MVP prototype with mock data only. No real patient data is collected or stored.
 ## Related Prototype
 - **Product Concept & Multi-Persona Care Circle Prototype:** [everwell](https://github.com/Fu93/everwell) ([Site](https://fu93.github.io/everwell/) · [Interactive App](https://fu93.github.io/everwell/app.html))
 
-## Sociotechnical & Governance Considerations
-- **Human Decision Authority:** Statistical drift signals (28-day baseline, z-scores, EWMA, change-point detection) and LLM-phrased summaries only surface *why* a client was flagged; care coordinators retain full scheduling and triage discretion.
-- **Data Governance:** Designed as a non-diagnostic prioritisation layer with simulated data only; real-world B2B home-care adoption requires GDPR health-data safeguards, transparent alert thresholds, and guardrails against automation bias.
+## Privacy & Design Notes
+- **Human-led triage:** Trend alerts (28-day baseline, z-scores, EWMA, change-point detection) and LLM-phrased summaries only explain *why* someone was flagged; coordinators still decide who to visit and when.
+- **Current limits:** Runs on simulated data only. Real-world home-care use would require GDPR health-data safeguards and clear alert thresholds so staff don't over-rely on automated flags.
