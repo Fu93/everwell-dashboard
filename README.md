@@ -5,7 +5,7 @@ Interactive prototype of **Everwell 2.0**, a hardware-agnostic B2B SaaS dashboar
 > Care-visit prioritisation tool — not a diagnostic device. All data is simulated.
 
 ## Live demo
-Open `index.html` in a browser, or visit the GitHub Pages site for this repo.
+Open `index.html` in a browser, or visit the [live GitHub Pages demo](https://fu93.github.io/everwell-dashboard/).
 
 ## What it shows
 - **Today's priorities**: 12 simulated clients sorted High → Watch → Data gap → Stable
