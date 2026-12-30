@@ -1,6 +1,6 @@
 # Everwell | Planning home visits
 
-As part of our **University of Glasgow** group project (MGT4114, Group 3), we explored the feasibility of using wearable data to plan home visits.
+This dashboard extends our **University of Glasgow** group project (MGT4114, Group 3) by exploring how home care teams could use wearable data to plan visits.
 
 I built this prototype with AI coding tools to show how a coordinator could prioritise visits for 12 fictional clients, even when some readings are missing.
 
