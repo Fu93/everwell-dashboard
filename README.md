@@ -1,6 +1,8 @@
 # Everwell | Planning home visits
 
-A coordinator can prioritise visits for 12 fictional clients, compare recent wearable readings with each person’s usual range and record the outcome of a visit.
+As part of our **University of Glasgow** group project (MGT4114, Group 3), we explored the feasibility of using wearable data to plan home visits.
+
+I built this prototype with AI coding tools to show how a coordinator could prioritise visits for 12 fictional clients, even when some readings are missing.
 
 [Open the dashboard](https://fu93.github.io/everwell-dashboard/) · [Try the four-role care app](https://fu93.github.io/everwell/app.html) · [Project background](https://github.com/Fu93/everwell)
 
@@ -26,8 +28,6 @@ The starting priorities follow written scenarios. Each visit outcome updates the
 For each measure, the dashboard uses the first 28 days to calculate the median and median absolute deviation. It takes the larger of 1.4826 times that deviation and the scenario’s noise floor as the spread. The shaded range extends two spreads on either side of the median, with a lower bound of zero.
 
 </details>
-
-Our **MGT4114 Group 3** team at the University of Glasgow developed the service concept. I built the dashboard and the companion care app with AI coding tools.
 
 ## Run locally
 
