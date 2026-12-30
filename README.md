@@ -1,32 +1,36 @@
-# Everwell Care Dashboard (Prototype)
+# Everwell | Planning home visits
 
-Interactive prototype of **Everwell 2.0**, a hardware-agnostic B2B SaaS dashboard that helps home-care coordinators decide **whom to visit first**, based on sustained changes in older adults' wearable data (steps, sleep, resting heart rate, HRV) measured against each person's own baseline.
+This dashboard extends our **University of Glasgow** group project (MGT4114, Group 3) by exploring how home care teams could use wearable data to plan visits.
 
-> Care-visit prioritisation tool — not a diagnostic device. All data is simulated.
+I built this prototype with AI coding tools to show how a coordinator could prioritise visits for 12 fictional clients, even when some readings are missing.
 
-## Live demo
-Open `index.html` in a browser, or visit the [live GitHub Pages demo](https://fu93.github.io/everwell-dashboard/).
+[Open the dashboard](https://fu93.github.io/everwell-dashboard/) · [Try the four-role care app](https://fu93.github.io/everwell/app.html) · [Project background](https://github.com/Fu93/everwell)
 
-## What it shows
-- **Today's priorities**: 12 simulated clients sorted High → Watch → Data gap → Stable
-- **Client detail**: plain-language "why flagged" note, 7/30-day trend charts with a shaded personal "usual range" band
-- **Visit workflow**: schedule a wellness visit and record its outcome; the list updates instantly
-- **How it works**: data flow, detection method, GDPR notes
+![Rosa’s dashboard shows readings by day, three-day averages and a data gap](docs/recent-readings.png)
 
-## Detection approach (simulated)
-- 28-day personal baseline per metric
-- z-scores for day-level deviations, EWMA for sustained drift, change-point detection for abrupt shifts
-- An LLM only phrases already-computed flags; a human always decides
+*Rosa’s watch supplied 90% of expected readings over 30 days. In the last three days, just four of 15 arrived.*
 
-## Tech
-Single static page: HTML, CSS, vanilla JS, Chart.js (bundled). State is kept in memory and resets on reload.
+## Review Rosa’s visit
 
-## Status
-MVP prototype with mock data only. No real patient data is collected or stored.
+1. Select **Data gap** and open **Rosa Marino**. The daily counts show four readings on 27 October and none on the next two days.
+2. Go back to **All** and open **Maria Rossi**. Compare her three-day averages with the dashes on Rosa’s screen. Each measure needs a reading on all three days.
+3. Return to Rosa, select **Schedule visit**, then choose **No issue** and **Save outcome**. The visit is complete and the device still needs a sync check.
 
-## Related Prototype
-- **Product Concept & Multi-Persona Care Circle Prototype:** [everwell](https://github.com/Fu93/everwell) ([Site](https://fu93.github.io/everwell/) · [Interactive App](https://fu93.github.io/everwell/app.html))
+Refresh to reset the simulation. The [care app](https://github.com/Fu93/everwell) uses a separate set of records for exploring consent.
 
-## Privacy & Design Notes
-- **Human-led triage:** Trend alerts (28-day baseline, z-scores, EWMA, change-point detection) and LLM-phrased summaries only explain *why* someone was flagged; coordinators still decide who to visit and when.
-- **Current limits:** Runs on simulated data only. Real-world home-care use would require GDPR health-data safeguards and clear alert thresholds so staff don't over-rely on automated flags.
+## How the dashboard works
+
+The starting priorities follow written scenarios. Each visit outcome updates the priority list, while the charts retain the original readings. Gaps stay visible on both the 7-day and 30-day charts.
+
+<details>
+<summary>How the personal range is calculated</summary>
+
+For each measure, the dashboard uses the first 28 days to calculate the median and median absolute deviation. It takes the larger of 1.4826 times that deviation and the scenario’s noise floor as the spread. The shaded range extends two spreads on either side of the median, with a lower bound of zero.
+
+</details>
+
+## Run locally
+
+Open [index.html](index.html) in a browser. Chart.js and its plug-in are bundled. To run the [browser checks](tests/test_dashboard.py), install `pytest` and `playwright`, run `python -m playwright install chromium` and then `python -m pytest -q`.
+
+*Visits and readings are simulated for coursework. Use only the sample data. The demo provides no medical advice.*

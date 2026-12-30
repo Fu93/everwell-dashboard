@@ -75,7 +75,14 @@
       .x-detailhead h1 { font: var(--type-title); }
       .x-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
       .x-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-      .x-why { display: grid; gap: 10px; }
+      .x-recent { align-items: stretch; gap: 16px; }
+      .x-why { display: grid; gap: 10px; align-content: start; }
+      .x-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .x-days dt { font: var(--type-tag); color: var(--text-secondary); }
+      .x-days dd { margin: 4px 0 12px; font: var(--type-heading); font-variant-numeric: tabular-nums; }
+      .x-meter { display: flex; gap: 3px; margin-top: 6px; }
+      .x-meter span { flex: 1; height: 6px; border-radius: 2px; background: var(--stroke-primary); }
+      .x-meter .present { background: var(--chart-2); }
       .x-why .callout__lead { max-width: 70ch; }
       .x-chartshead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
       .x-chartshead h2 { font: var(--type-heading); }
@@ -113,7 +120,7 @@
         <span class="x-logo">Everwell</span>
         <span class="x-facility">Cura Serena Home Care — Milano</span>
         <div class="x-top__right">
-          <span class="x-disclaimer">Care-visit prioritisation tool — not a diagnostic device</span>
+          <span class="x-disclaimer">Simulated visits · No medical advice</span>
           <span class="x-date">Thursday 29 October 2026</span>
           <span class="x-user"><span class="x-avatar" aria-hidden="true">GB</span>Giulia Bianchi</span>
         </div>
@@ -179,16 +186,24 @@
               <div class="x-badges" id="d-badges"></div>
             </div>
 
-            <aside class="callout x-why" aria-label="Why flagged">
-              <p class="callout__head" id="d-why-head">Why flagged</p>
-              <p class="callout__lead" id="d-note"></p>
-              <p class="fineprint" id="d-method"></p>
-              <p class="fineprint" id="d-review"></p>
-            </aside>
+            <div class="pair x-recent">
+              <aside class="callout x-why" aria-label="Why flagged">
+                <p class="callout__head" id="d-why-head">Why flagged</p>
+                <p class="callout__lead" id="d-note"></p>
+                <p class="fineprint" id="d-method"></p>
+                <p class="fineprint" id="d-review"></p>
+              </aside>
+              <section class="x-panel" aria-labelledby="daily-title">
+                <h2 id="daily-title">Readings received</h2>
+                <dl class="x-days" id="d-days"></dl>
+                <p class="fineprint" id="d-coverage"></p>
+              </section>
+            </div>
 
             <div class="x-panel x-panel--tint">
-              <h2>Last 3 days against usual</h2>
-              <section class="stats" id="d-stats" aria-label="Last 3 days against usual"></section>
+              <h2>Three-day average vs usual</h2>
+              <p class="fineprint">Averages require all three daily readings. A dash means the window is incomplete.</p>
+              <section class="stats" id="d-stats" aria-label="Three-day average vs usual"></section>
             </div>
 
             <div class="x-chartshead">
@@ -219,7 +234,7 @@
                   </fieldset>
                   <div>
                     <label class="x-label" for="outcome-note">Note <span class="sub">(optional)</span></label>
-                    <textarea class="x-input" id="outcome-note" placeholder="e.g. Knee pain after a fall at home, family informed"></textarea>
+                    <textarea class="x-input" id="outcome-note" placeholder="Fictional notes only. Do not enter health information."></textarea>
                   </div>
                   <button class="btn" type="submit">Save outcome</button>
                   <p class="x-confirm" id="outcome-confirm" role="status"></p>
@@ -238,7 +253,7 @@
             <div class="x-viewhead">
               <div>
                 <h1 id="h-how">How it works</h1>
-                <p>From a client's own wearable to a coordinator's decision, in six steps.</p>
+                <p>A proposed service in six steps. This page runs on fictional data in your browser.</p>
               </div>
               <span class="chip">Prototype with simulated data</span>
             </div>
@@ -249,22 +264,22 @@
               </article>
               <article class="step">
                 <div class="step__intro"><p class="step__num">02</p><p class="step__eyebrow">Vendor</p></div>
-                <div><h3>Companion app / vendor cloud</h3><p>The watch syncs to its own app and cloud as usual: steps, sleep, resting HR, night wakings, HRV.</p></div>
+                <div><h3>Companion app / vendor cloud</h3><p>In a pilot, a connected device could provide activity, sleep and heart-rate measurements.</p></div>
               </article>
               <article class="step">
                 <div class="step__intro"><p class="step__num">03</p><p class="step__eyebrow">Integration</p></div>
-                <div><h3>Aggregation API (Terra)</h3><p>One API normalises data from every brand into the same daily metrics.</p></div>
+                <div><h3>Proposed aggregation API</h3><p>A service would need to reconcile units and missing readings. This demo uses generated series.</p></div>
               </article>
               <article class="step">
                 <div class="step__intro"><p class="step__num">04</p><p class="step__eyebrow">Platform</p></div>
-                <div><h3>Everwell, EU hosting</h3><p>Data is stored and processed only in the EU.</p></div>
+                <div><h3>Hosting proposal</h3><p>EU hosting would need independent verification. Demo changes stay in page memory and reset on reload.</p></div>
               </article>
               <article class="step">
                 <div class="step__intro"><p class="step__num">05</p><p class="step__eyebrow">Analysis</p></div>
                 <div>
-                  <h3>Detection engine</h3>
+                  <h3>Proposed detection methods</h3>
                   <ul class="step__pills"><li><b>28-day</b> personal baseline</li><li>z-score</li><li>EWMA</li><li>change-point</li></ul>
-                  <p>Each client is compared with their own usual range, not a population norm. Sudden changes, slow drifts and missing data are flagged.</p>
+                  <p>The charts calculate an individual baseline. The initial priorities and explanations are scripted, including any drift or change-point examples.</p>
                 </div>
               </article>
               <article class="step">
@@ -275,18 +290,18 @@
             <div class="cards">
               <div>
                 <h3>The human always decides</h3>
-                <p>Everwell ranks care visits; it does not diagnose. Every action is chosen and recorded by a coordinator.</p>
+                <p>A coordinator chooses each simulated visit. This prototype provides no diagnosis and sends no requests to a care team.</p>
               </div>
               <div>
-                <h3>Privacy by design</h3>
+                <h3>Before a real pilot</h3>
                 <ul>
-                  <li>Health data under GDPR Art. 9</li>
-                  <li>Explicit consent from each client</li>
-                  <li>EU data residency</li>
+                  <li>Assess the legal basis for health data processing</li>
+                  <li>Design consent and withdrawal procedures</li>
+                  <li>Verify data residency and retention controls</li>
                 </ul>
               </div>
             </div>
-            <p class="fineprint">Prototype with simulated data. No real client data is shown.</p>
+            <p class="fineprint">Explore the separate <a href="https://fu93.github.io/everwell/app.html">four-role consent demo</a>. These prototypes do not share data.</p>
           </section>
         </main>
       </div>
@@ -366,6 +381,7 @@
           { k: "hrv", title: "HRV", stat: "HRV (ms)", unit: "ms", cap: "Heart rate variability, ms", dec: 0 },
         ];
         var WAKE = { k: "wake", stat: "Night wakings", dec: 1 };
+        var SUMMARY_METRICS = METRICS.concat([WAKE]);
         var STATUS = {
           high: { label: "High", rank: 0 },
           watch: { label: "Watch", rank: 1 },
@@ -429,7 +445,7 @@
             bl[m] = { med: med, lo: Math.max(0, med - 2 * rsd), hi: med + 2 * rsd };
           });
           var log = [{ t: c.syncSub ? c.syncSub : c.sync, text: "Last data received from " + c.device }];
-          if (c.status !== "stable") log.unshift({ t: "08:00", text: "Flagged " + STATUS[c.status].label + " by detection engine: " + c.reason });
+          if (c.status !== "stable") log.unshift({ t: "08:00", text: "Flagged " + STATUS[c.status].label + " in the sample scenario · " + c.reason });
           return Object.assign({}, c, { order: idx, series: series, bl: bl, completeness: Math.round((have / total) * 100), visit: null, review: null, log: log });
         }
 
@@ -469,13 +485,27 @@
         // ---------- Screen 2: client detail ----------
         function recent(c, m) {
           var vals = c.series[m].slice(TODAY - 2).filter(function (v) { return v != null; });
-          return vals.length ? vals.reduce(function (a, b) { return a + b; }, 0) / vals.length : null;
+          return {
+            days: vals.length,
+            mean: vals.length === 3 ? vals.reduce(function (a, b) { return a + b; }, 0) / 3 : null
+          };
         }
         function renderStats(c) {
-          el("d-stats").innerHTML = METRICS.concat([WAKE]).map(function (m) {
-            var v = recent(c, m.k), med = c.bl[m.k].med, diff = "";
+          var received = 0, perDay = SUMMARY_METRICS.length;
+          el("d-days").innerHTML = [TODAY - 2, TODAY - 1, TODAY].map(function (day) {
+            var count = SUMMARY_METRICS.filter(function (m) { return c.series[m.k][day] != null; }).length;
+            received += count;
+            var bars = '<span class="present"></span>'.repeat(count) + "<span></span>".repeat(perDay - count);
+            return "<div><dt>" + dateOf(day) + "</dt><dd>" + count + "/" + perDay +
+              '<div class="x-meter" aria-hidden="true">' + bars + "</div></dd></div>";
+          }).join("");
+          el("d-coverage").textContent = received + " of " + (3 * perDay) +
+            " readings in the last three days. Missing readings are excluded from comparisons.";
+          el("d-stats").innerHTML = SUMMARY_METRICS.map(function (m) {
+            var sample = recent(c, m.k), v = sample.mean, med = c.bl[m.k].med, diff = "";
             if (v != null && m.k !== "wake") { var p = Math.round(((v - med) / med) * 100); diff = " (" + (p > 0 ? "+" : p < 0 ? "−" : "±") + Math.abs(p) + "%)"; }
-            var label = v == null ? m.stat + " · no data in last 3 days" : m.stat + " · usual " + fmt(med, m.dec) + diff;
+            var label = m.stat + " · " + sample.days + "/3 days";
+            if (v != null) label += " · usual " + fmt(med, m.dec) + diff;
             return '<div class="stat"><span class="stat__fig">' + fmt(v, m.dec) + '</span><span class="stat__label">' + esc(label) + "</span></div>";
           }).join("");
         }
@@ -506,12 +536,12 @@
           el("d-name").textContent = c.name;
           el("d-meta").innerHTML = ['<span class="pill">' + c.age + " years</span>", '<span class="pill">' + esc(c.device) + "</span>",
             '<span class="pill">Last sync ' + esc(c.sync) + (c.syncSub ? " · " + esc(c.syncSub) : "") + "</span>",
-            '<span class="pill">Data completeness ' + c.completeness + "%</span>"].join(" ");
+            '<span class="pill">30-day completeness ' + c.completeness + "%</span>"].join(" ");
           el("d-badges").innerHTML = chip(c.status) + (c.visit ? ' <span class="chip chip--solid">Visit scheduled · ' + esc(c.visit.day) + " " + esc(c.visit.time) + "</span>" : "");
           var flagged = !!c.note;
-          el("d-why-head").textContent = flagged ? "Why flagged" : "Summary";
-          el("d-note").innerHTML = flagged ? esc(c.note) : "<strong>Within usual range.</strong> All measures have stayed within " + esc(c.first) + "'s usual range over the last 30 days. No action needed.";
-          el("d-method").textContent = c.method || "Method: 28-day personal baseline, all metrics within ±2 robust SD, no drift or change-point detected";
+          el("d-why-head").textContent = flagged ? "Original flag · simulated" : "Initial summary · simulated";
+          el("d-note").innerHTML = flagged ? esc(c.note) : "This example starts with a stable priority. Check the chart and missing days before recording an outcome.";
+          el("d-method").textContent = c.method ? "Scripted example · " + c.method : "The displayed ranges use the first 28 simulated days.";
           el("d-review").textContent = c.review ? "Reviewed by Giulia at " + c.review.t + ": " + c.review.label + (c.review.note ? " — “" + c.review.note + "”" : "") : "";
           renderStats(c);
           renderVisit();
@@ -523,9 +553,11 @@
           var c = current, from = DAYS - range, labels = [];
           for (var i = from; i < DAYS; i++) labels.push(dateOf(i));
           el("d-charts").innerHTML = METRICS.map(function (m) {
-            var b = c.bl[m.k];
+            var b = c.bl[m.k], sample = recent(c, m.k);
+            var description = sample.mean == null ? "insufficient data, " + sample.days + " of 3 days"
+              : "three-day average " + fmt(sample.mean, m.dec) + " " + m.unit;
             return '<figure class="chart"><figcaption class="chart__cap">' + m.title + "<small>" + m.cap + ", last " + range + " days · usual " + fmt(b.lo, m.dec) + "–" + fmt(b.hi, m.dec) + "</small></figcaption>" +
-              '<div class="chart__canvas"><canvas id="c-' + m.k + '" role="img" aria-label="' + m.title + ": last 3 days average " + fmt(recent(c, m.k), m.dec) + " " + m.unit + ", usual range " + fmt(b.lo, m.dec) + " to " + fmt(b.hi, m.dec) + '"></canvas></div></figure>';
+              '<div class="chart__canvas"><canvas id="c-' + m.k + '" role="img" aria-label="' + m.title + " · " + description + ", usual range " + fmt(b.lo, m.dec) + " to " + fmt(b.hi, m.dec) + '"></canvas></div></figure>';
           }).join("");
           METRICS.forEach(function (m) {
             var b = c.bl[m.k], data = c.series[m.k].slice(from);
@@ -626,17 +658,18 @@
           e.preventDefault();
           var c = current, o = OUTCOMES[e.target.querySelector('input[name="outcome"]:checked').value];
           var note = el("outcome-note").value.trim(), t = now();
-          c.status = o.status;
-          c.reason = o.reason;
+          // Completing a visit does not restore missing device readings.
+          c.status = c.gap && o.status === "stable" ? "gap" : o.status;
+          c.reason = o.reason + (c.gap ? " · Device sync still missing" : "");
           c.review = { label: o.label, note: note, t: t };
           if (c.visit) c.log.unshift({ t: t, text: "Visit completed (" + c.visit.day.toLowerCase() + " " + c.visit.time + ")" });
           c.visit = null;
           editingVisit = false;
-          c.log.unshift({ t: t, text: "Outcome recorded: " + o.label + (note ? " — “" + note + "”" : "") + ". Status set to " + STATUS[o.status].label + "." });
+          c.log.unshift({ t: t, text: "Outcome recorded: " + o.label + (note ? " — “" + note + "”" : "") + ". Status set to " + STATUS[c.status].label + "." });
           renderDetail();
           refreshList();
           e.target.reset();
-          el("outcome-confirm").textContent = "Saved. " + c.first + " is now " + STATUS[o.status].label + " on the priority list.";
+          el("outcome-confirm").textContent = "Saved. " + c.first + " is now " + STATUS[c.status].label + " on the priority list.";
         });
 
         refreshList();
