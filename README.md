@@ -4,9 +4,13 @@ A coordinator can review a fictional caseload, compare recent wearable readings 
 
 [Open the dashboard](https://fu93.github.io/everwell-dashboard/) · [Explore the four-role care circle](https://fu93.github.io/everwell/app.html) · [Project background](https://github.com/Fu93/everwell)
 
+![Rosa has four readings on 27 October and none on the following two days. Her three-day averages are withheld.](docs/recent-readings.png)
+
+*Rosa has 90% completeness over 30 days. In the latest three days, only four of 15 possible readings arrived.*
+
 ## Try a missing-data case
 
-1. Filter **Data gap**. Carlo has no readings in the last three days. Rosa has one day available for most measures.
+1. Filter **Data gap**. Carlo has no readings in the last three days. Rosa has one day available for four of the five measures.
 2. Compare their charts with a client who has all three readings. The dashboard shows the number of observed days and withholds incomplete averages and percentage changes.
 3. Record **No issue** for Rosa. The visit outcome changes, but the device still needs attention. A follow-up or escalation can raise the visit priority. Reload to reset the 12 fictional records.
 
