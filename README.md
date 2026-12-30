@@ -1,32 +1,23 @@
-# Everwell Care Dashboard (Prototype)
+# Everwell | Which visit comes first?
 
-Interactive prototype of **Everwell 2.0**, a hardware-agnostic B2B SaaS dashboard that helps home-care coordinators decide **whom to visit first**, based on sustained changes in older adults' wearable data (steps, sleep, resting heart rate, HRV) measured against each person's own baseline.
+A coordinator can review a fictional caseload, compare recent wearable readings with each person's own baseline, schedule a visit and record an outcome. **Simulated data only. No diagnosis, alerts or real scheduling.**
 
-> Care-visit prioritisation tool — not a diagnostic device. All data is simulated.
+[Open the dashboard](https://fu93.github.io/everwell-dashboard/) · [Explore the four-role care circle](https://fu93.github.io/everwell/app.html) · [Project background](https://github.com/Fu93/everwell)
 
-## Live demo
-Open `index.html` in a browser, or visit the [live GitHub Pages demo](https://fu93.github.io/everwell-dashboard/).
+## Try a missing-data case
 
-## What it shows
-- **Today's priorities**: 12 simulated clients sorted High → Watch → Data gap → Stable
-- **Client detail**: plain-language "why flagged" note, 7/30-day trend charts with a shaded personal "usual range" band
-- **Visit workflow**: schedule a wellness visit and record its outcome; the list updates instantly
-- **How it works**: data flow, detection method, GDPR notes
+1. Filter **Data gap**. Carlo has no readings in the last three days. Rosa has one day available for most measures.
+2. Compare their charts with a client who has all three readings. The dashboard shows the number of observed days and withholds incomplete averages and percentage changes.
+3. Record **No issue** for Rosa. The visit outcome changes, but the device still needs attention. A follow-up or escalation can raise the visit priority. Reload to reset the 12 fictional records.
 
-## Detection approach (simulated)
-- 28-day personal baseline per metric
-- z-scores for day-level deviations, EWMA for sustained drift, change-point detection for abrupt shifts
-- An LLM only phrases already-computed flags; a human always decides
+## What the demonstration computes
 
-## Tech
-Single static page: HTML, CSS, vanilla JS, Chart.js (bundled). State is kept in memory and resets on reload.
+| Feature | Evidence and boundary |
+|---|---|
+| Personal range | For each metric, the first 28 simulated days supply the median and median absolute deviation. The spread uses the larger of 1.4826 times that deviation and the scenario's noise floor. |
+| Recent readings | Daily observations feed the three-day average. Missing points remain gaps in the 7-day and 30-day charts. |
+| Priorities | The starting flags and explanations are written examples. The coordinator chooses subsequent outcomes. This page makes no model or wearable API calls. |
 
-## Status
-MVP prototype with mock data only. No real patient data is collected or stored.
+The University of Glasgow MGT4114 Group 3 developed the venture concept. Hao En Fu built this triage interface and the companion prototype with AI coding assistance. The two browser demos have separate state. Consent changes in the care-circle example do not transfer here.
 
-## Related Prototype
-- **Product Concept & Multi-Persona Care Circle Prototype:** [everwell](https://github.com/Fu93/everwell) ([Site](https://fu93.github.io/everwell/) · [Interactive App](https://fu93.github.io/everwell/app.html))
-
-## Privacy & Design Notes
-- **Human-led triage:** Trend alerts (28-day baseline, z-scores, EWMA, change-point detection) and LLM-phrased summaries only explain *why* someone was flagged; coordinators still decide who to visit and when.
-- **Current limits:** Runs on simulated data only. Real-world home-care use would require GDPR health-data safeguards and clear alert thresholds so staff don't over-rely on automated flags.
+Open [index.html](index.html) locally. Chart.js and its plug-in are bundled. To repeat the [browser checks](tests/test_dashboard.py), install `pytest` and `playwright`, run `python -m playwright install chromium` and then `python -m pytest -q`. Keep real client details out of the demo.
